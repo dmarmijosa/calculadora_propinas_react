@@ -3,10 +3,10 @@ import { OrderContents } from "./components/OrderContents";
 import { menuItems } from "./data/data";
 import useOrder from "./hooks/useOrder";
 import { OrderTotal } from "./components/OrderTotal";
-import { TipPercententageForm } from "./components/TipPercententageForm";
+import { TipPercentageForm } from "./components/TipPercentageForm";
 
 function App() {
-  const { order, addItem, removeItems, tip, setTip, placeholder } = useOrder();
+  const { order, addItem, removeItem, tip, setTip, resetOrder } = useOrder();
   return (
     <>
       <header className=" bg-teal-400 py-5">
@@ -23,15 +23,15 @@ function App() {
             ))}
           </div>
         </div>
-        <div className="border border-dashed border-slate-300 p-5 rounded-lg spcae-y-10">
+        <div className="border border-dashed border-slate-300 p-5 rounded-lg space-y-10">
           {order.length > 0 ? (
             <>
-              <OrderContents order={order} removeItems={removeItems} />
-              <TipPercententageForm tip={tip} setTip={setTip} />
-              <OrderTotal tip={tip} order={order} placeholder={placeholder} />
+              <OrderContents order={order} removeItem={removeItem} />
+              <TipPercentageForm tip={tip} setTip={setTip} />
+              <OrderTotal tip={tip} order={order} resetOrder={resetOrder} />
             </>
           ) : (
-            <p className="text-center">La order esta vacia</p>
+            <p className="text-center">El pedido está vacío</p>
           )}
         </div>
       </main>

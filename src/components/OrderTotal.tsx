@@ -1,27 +1,25 @@
-import { useMemo } from "react";
-import { OrderItem } from "../types";
+import type { OrderItem } from "../types";
 import { formatCurrency } from "../helpers";
 
 type OrderTotalProps = {
   order: OrderItem[];
   tip: number;
-  placeholder: () => void;
+  resetOrder: () => void;
 };
-export const OrderTotal = ({ order, tip, placeholder }: OrderTotalProps) => {
-  const subTotalAmount = useMemo(
-    () => order.reduce((total, item) => total + item.quantity * item.price, 0),
-    [order]
+export const OrderTotal = ({ order, tip, resetOrder }: OrderTotalProps) => {
+  const subtotalAmount = order.reduce(
+    (subtotal, orderItem) => subtotal + orderItem.quantity * orderItem.price,
+    0
   );
-  const tipAmount = useMemo(() => subTotalAmount * tip, [tip, order]);
-  const totalAmount = useMemo(() => subTotalAmount + tipAmount, [tip, order]);
-  //use callback funciona igual solo que cambia en colocar ()
+  const tipAmount = subtotalAmount * tip;
+  const totalAmount = subtotalAmount + tipAmount;
   return (
     <>
       <div className="space-y-3">
         <h2 className=" font-black text-2xl">Totales y Propina</h2>
         <p>
           Subtotal a pagar:{" "}
-          <span className=" font-bold">{formatCurrency(subTotalAmount)}</span>
+          <span className=" font-bold">{formatCurrency(subtotalAmount)}</span>
         </p>
         <p>
           Propina:{" "}
@@ -35,7 +33,7 @@ export const OrderTotal = ({ order, tip, placeholder }: OrderTotalProps) => {
       <button
         className="w-full bg-black text-white p-3 mt-10 font-bold rounded-lg disabled:opacity-10"
         disabled={totalAmount === 0}
-        onClick={() => placeholder()}
+        onClick={resetOrder}
       >
         Guardar Orden
       </button>

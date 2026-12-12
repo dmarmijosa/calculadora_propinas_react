@@ -1,4 +1,3 @@
-import { Dispatch, SetStateAction } from "react";
 const tipOptions = [
   {
     id: "tip-10",
@@ -16,11 +15,11 @@ const tipOptions = [
     label: "50%",
   },
 ];
-type tipPercententageForm = {
-  setTip: Dispatch<SetStateAction<number>>;
+type TipPercentageFormProps = {
+  setTip: (tip: number) => void;
   tip: number;
 };
-export const TipPercententageForm = ({ setTip, tip }: tipPercententageForm) => {
+export const TipPercentageForm = ({ setTip, tip }: TipPercentageFormProps) => {
   return (
     <div>
       <h3 className=" font-black text-2xl">Propina:</h3>
@@ -33,12 +32,11 @@ export const TipPercententageForm = ({ setTip, tip }: tipPercententageForm) => {
               name="tip"
               id={tipOption.id}
               value={tipOption.value}
-              onChange={(valor) => setTip(Number(valor.target.value))}
+              onChange={() => setTip(tipOption.value)}
               checked={tipOption.value === tip}
             />
           </div>
         ))}
-        <div></div>
       </form>
     </div>
   );

@@ -1,42 +1,16 @@
-import { useState } from "react";
-import { MenuItems, OrderItem } from "../types";
+import { useReducer } from "react";
+import type { MenuItems } from "../types";
+import { emptyOrder, orderReducer } from "./orderState";
 
 export default function useOrder() {
-  const [order, setOrder] = useState<OrderItem[]>([]);
-  const [tip, setTip]= useState(0);
-  const addItem = (item: MenuItems) => {
-    const itemExist = order.find((orderItem) => orderItem.id === item.id);
-    if (itemExist) {
-      const updateOrder = order.map((orderItem) => {
-        if (orderItem.id === item.id) {
-          return { ...orderItem, quantity: orderItem.quantity + 1 };
-        } else {
-          return orderItem;
-        }
-      });
-      setOrder(updateOrder);
-    } else {
-      const newItem: OrderItem = { ...item, quantity: 1 };
-      setOrder([...order, newItem]);
-    }
-  };
-
-  const removeItems = (id: MenuItems['id'])=>{
-    const itemsAux = order.filter((item)=> (id != item.id));
-    setOrder(itemsAux);
-  }
-
-  const placeholder=()=>{
-    setOrder([]);
-    setTip(0);
-  }
+  const [{ order, tip }, dispatch] = useReducer(orderReducer, emptyOrder);
 
   return {
     order,
     tip,
-    setTip,
-    addItem,
-    removeItems,
-    placeholder
+    addItem: (menuItem: MenuItems) => dispatch({ type: "add", menuItem }),
+    removeItem: (itemId: MenuItems["id"]) => dispatch({ type: "remove", itemId }),
+    setTip: (tip: number) => dispatch({ type: "set-tip", tip }),
+    resetOrder: () => dispatch({ type: "reset" }),
   };
 }
